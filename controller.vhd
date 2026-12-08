@@ -96,12 +96,6 @@ begin
             when ST_FETCH =>
                 read <= '1';
                 fetch <= '1';
-                next_state <= ST_DECODE;
-
-            -- Decode Stage!!!
-            when ST_DECODE =>
-                read   <= '1';
-                fetch  <= '1';
                 inc_pc <= '1';
                 case data_bus is
                     when op_halt => next_state <= ST_HALT;
